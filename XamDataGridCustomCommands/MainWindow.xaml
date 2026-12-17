@@ -1,0 +1,23 @@
+﻿<Window x:Class="XamDataGridCustomCommands.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:XamDataGridCustomCommands"
+        Title="MainWindow" Height="350" Width="525" xmlns:igDP="http://infragistics.com/DataPresenter">
+    <Grid>
+        <igDP:XamDataGrid BindToSampleData="True" Name="xamDataGrid1">
+            <igDP:XamDataGrid.InputBindings>
+                <KeyBinding Key="A" Modifiers="Control" CommandParameter="{Binding ElementName=xamDataGrid1}">
+                    <KeyBinding.Command>
+                        <local:MyKeyboardCommand/>
+                    </KeyBinding.Command>
+                </KeyBinding>
+            </igDP:XamDataGrid.InputBindings>
+            <igDP:XamDataGrid.FieldLayouts>
+                <igDP:FieldLayout>
+                    <igDP:FieldLayout.FieldSettings>
+                        <igDP:FieldSettings CellClickAction="SelectCell"/>
+                    </igDP:FieldLayout.FieldSettings>
+                </igDP:FieldLayout>
+            </igDP:XamDataGrid.FieldLayouts>
+        </igDP:XamDataGrid>
+    </Grid>
+</Window>
